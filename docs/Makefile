@@ -39,12 +39,12 @@ DEVNET        = true
 
 # Dependencies for building documentation
 DEPENDENCIES = sphinx-autobuild sphinx-bootstrap-theme sphinx-iowmd-theme
-DEPENDENCIES += sphinx-rtd-theme sphinx-tabs sphinx-togglebutton sphinxcontrib-apidoc
+DEPENDENCIES += sphinx-rtd-theme==3.1.0 sphinx-tabs sphinx-togglebutton sphinxcontrib-apidoc
 DEPENDENCIES += sphinxcontrib-applehelp sphinxcontrib-contentui sphinxcontrib-devhelp
 DEPENDENCIES += sphinxcontrib-htmlhelp sphinxcontrib-jquery sphinxcontrib-jsmath
 DEPENDENCIES += sphinxcontrib-mockautodoc sphinxcontrib-napoleon
 DEPENDENCIES += sphinxcontrib-qthelp sphinxcontrib-robotframework
-DEPENDENCIES += sphinxcontrib-serializinghtml sphinxcontrib-spelling sphinxcontrib-video Sphinx
+DEPENDENCIES += sphinxcontrib-serializinghtml sphinxcontrib-spelling sphinxcontrib-video Sphinx==7.4.7
 
 
 # User-friendly check for sphinx-build
