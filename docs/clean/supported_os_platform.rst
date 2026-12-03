@@ -397,6 +397,33 @@ The following table specifies the current set of PowerCycler types supported by 
                       host: 127.0.0.1
                       outlets: [20]
 
+    * - wti (SNMPv2c)
+      - Use this type for WTI NPS and VMR power controllers. Enable SNMP access
+        on the controller and use a community with write access for power
+        switching.
+
+        For 16-outlet units labeled ``A1`` through ``A8`` and ``B1`` through
+        ``B8``, use numeric outlet indices ``1`` through ``8`` for bank A and
+        ``9`` through ``16`` for bank B. The example below selects ``B1``.
+
+        ``snmp_version`` defaults to ``2c`` and ``snmp_port`` defaults to
+        ``161``. Set ``read_community`` and ``write_community`` to the values
+        configured on your controller. If it uses one community for both
+        operations, use that value for both fields.
+
+        .. code-block:: yaml
+
+            devices:
+              PE1:
+                peripherals:
+                  power_cycler:
+                    - type: wti
+                      connection_type: snmp
+                      host: 192.0.2.10
+                      outlets: [9]
+                      read_community: YOUR_READ_COMMUNITY
+                      write_community: YOUR_WRITE_COMMUNITY
+
     * - cyberswitching
       -
         .. code-block:: yaml
