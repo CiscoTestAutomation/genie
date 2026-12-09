@@ -240,16 +240,6 @@ Verification Datafile
 Trigger Datafile
 ----------------
 
-The optional ``test_sections`` field accepts a mapping or an ordered list of
-section mappings. Blitz uses the ordered list form. An optional
-``description`` entry in a section's action list must be a string.
-See :ref:`blitz` for an example and how the description appears in the report.
-
-Genie applies this validation to all triggers that provide ``test_sections``
-after resolving datafile markup. A null value for the field, a flat list such
-as ``[smoke, cleanup]``, or a non-string section description in the ordered
-list raises a validation error when the datafile loads.
-
 .. code-block:: yaml
 
     # Trigger Datafile schema
@@ -287,6 +277,11 @@ list raises a validation error when the datafile loads.
 
             class: # Location of the class that contains the trigger.
                    # (Example: sdk.triggers.shutnoshut.shutnoshut.TriggerShutNoShutOspf)
+
+        test_sections: # (Optional) Mapping or ordered list of section mappings.
+            - <section name>: # Blitz list form.
+                - description: <string> # (Optional) Section description.
+                - <action name>: <arguments>
 
         timeout: # (Optional) This section is used for timeout of trigger
             max_time: # (Optional) Maximum wait time for the trigger. in second.
