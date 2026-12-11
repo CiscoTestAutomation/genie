@@ -20,11 +20,12 @@ a test case without having to know any knowledge of programming. This tool is ca
 To use the *Blitz*, add the `YAML` content to a
 `trigger datafile <https://pubhub.devnetcloud.com/media/pyats-development-guide/docs/writetrigger/writetrigger.html#create-a-new-trigger-datafile>`_, or create a new yaml file if you dont have one. Using a `job <https://pubhub.devnetcloud.com/media/pyats/docs/easypy/jobfile.html>`__ file execute tests in the given order.
 
-A trigger datafile can contain multiple test cases.
+Each *trigger datafile* can contains of multiple testcases.
 
-To describe a section, add an optional ``description`` entry with a string
-value to that section's action list. The pyATS job archive records the text on
-the corresponding section in ``results.json``.
+To describe a section, add an optional entry such as
+``- description: "Record the start of validation"`` to its action list.
+The built-in Blitz trigger requires a string for this entry. The pyATS job archive
+records the text on the corresponding section in ``results.json``.
 
 .. code-block:: YAML
 
@@ -45,15 +46,14 @@ the corresponding section in ``results.json``.
             # Section name - Can be any name, it will show as the first section
             # of the testcase
             - section_one:
-                - description: "Record the start of validation"
-                - print:
-                    status:
-                      value: "Validation started"
+                - ">>>> <ACTION> <<<<"
+                - ">>>> <ACTION> <<<<"
+                - ">>>> <ACTION> <<<<"
 
             - section_two:
-                - print:
-                    status:
-                      value: "Validation complete"
+                - ">>>> <ACTION> <<<<"
+                - ">>>> <ACTION> <<<<"
+        ...
 
 
 .. toctree::
