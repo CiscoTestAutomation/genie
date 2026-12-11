@@ -22,11 +22,6 @@ To use the *Blitz*, add the `YAML` content to a
 
 Each *trigger datafile* can contains of multiple testcases.
 
-To describe a section, add an optional entry such as
-``- description: "Record the start of validation"`` to its action list.
-The built-in Blitz trigger requires a string for this entry. The pyATS job archive
-records the text on the corresponding section in ``results.json``.
-
 .. code-block:: YAML
 
     # Template of a blitz testcase
