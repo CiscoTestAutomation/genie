@@ -278,6 +278,11 @@ Trigger Datafile
             class: # Location of the class that contains the trigger.
                    # (Example: sdk.triggers.shutnoshut.shutnoshut.TriggerShutNoShutOspf)
 
+        test_sections: # (Optional) List form for the built-in Blitz trigger.
+            - <section name>:
+                - description: <string> # (Optional) Section description.
+                - <action name>: <arguments>
+
         timeout: # (Optional) This section is used for timeout of trigger
             max_time: # (Optional) Maximum wait time for the trigger. in second.
             interval: # (Optional) Wait time between iteration when looping is needed. in second.
